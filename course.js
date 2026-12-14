@@ -1,41 +1,41 @@
 // Keep the reading order and the five-day outline in one place.
 // Modules without published topics appear as plain text.
 const course = [
-  ["Electrochemistry and CO₂ corrosion", [
-    ["Electrochemistry from first principles", [
+  ["CO₂ fundamentals", [
+    ["Electrochemistry basics", [
       ["index", "The corrosion cell"],
       ["potential", "Free energy and potential"],
-      ["kinetics", "Mixed potential and polarization"],
+      ["kinetics", "Mixed potential & kinetics"],
       ["measurement", "Tafel slopes and inhibitors"],
       ["pitting", "Passive films and pitting"],
       ["pourbaix", "Pourbaix diagrams"],
-      ["faraday", "Faraday’s law and wall loss"],
-      ["tubing", "Production tubing example"]
+      ["faraday", "Faraday’s law"],
+      ["tubing", "Tubing case study"]
     ]],
-    ["CO₂ chemistry and sweet corrosion"],
-    ["Factors affecting CO₂ corrosion"],
-    ["Protective corrosion scales"]
+    ["Sweet corrosion chemistry"],
+    ["Factors affecting corrosion"],
+    ["Protective scales"]
   ]],
-  ["Prediction and localized corrosion", [
-    ["CO₂ corrosion prediction models"],
+  ["Prediction & local attack", [
+    ["CO₂ corrosion models"],
     ["Types of CO₂ corrosion"],
     ["Pitting corrosion in depth"],
-    ["Engineering calculations and corrosion mitigation"]
+    ["Calculations and mitigation"]
   ]],
-  ["Cracking and hydrogen damage", [
+  ["Cracking & hydrogen", [
     ["Fundamentals of cracking"],
     ["Cracking mechanisms"],
     ["NACE MR0175 / ISO 15156"],
-    ["Laboratory testing and qualification"]
+    ["Testing and qualification"]
   ]],
-  ["Upstream materials selection", [
+  ["Upstream materials", [
     ["Metallurgy of oilfield materials"],
-    ["Casing and tubing materials selection"],
-    ["Onshore pipeline materials selection"],
-    ["Materials selection methodology"]
+    ["Casing and tubing selection"],
+    ["Onshore pipeline selection"],
+    ["Materials selection method"]
   ]],
-  ["CCS corrosion and materials selection", [
-    ["CO₂ thermodynamics and phase behavior"],
+  ["CCS materials selection", [
+    ["CO₂ phase behavior"],
     ["CCS corrosion chemistry"],
     ["CO₂ transportation pipelines"],
     ["CCS injection wells"],

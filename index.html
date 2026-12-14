@@ -26,8 +26,17 @@
     </header>
     <article id="cell">
     <h1>The corrosion cell in oxygen-free brine</h1>
-  <p>A steel pipe can lose metal in oxygen-free water. Follow the two electrons left behind by one iron atom, then use the same charge balance to estimate how much wall a production tube could lose in 20 years.</p>
-    <p>Consider an API 5L X65 pipeline carrying produced water at 60 °C and 100 bar absolute. The CO₂ partial pressure is 5 bar and the chloride concentration is 30,000 mg/L. The pipe is water-wet, with no H₂S, dissolved oxygen or inhibitor. Inspection finds internal thinning.</p>
+    <p class="lesson-goal">Follow the electrons from one dissolving iron atom and trace the two reactions that keep corrosion going.</p>
+    <h2>Module 1.1 learning path</h2>
+    <ol>
+      <li><a href="#case">The corrosion cell</a> follows electrons and ions through the steel and brine.</li>
+      <li><a href="potential.html">Thermodynamics</a> uses electrode potentials and pH to predict reaction direction.</li>
+      <li><a href="kinetics.html">Kinetics</a> connects reaction rates to Evans diagrams, Tafel slopes and inhibitor performance.</li>
+      <li><a href="pitting.html">Passivity and wall loss</a> moves from pit growth and Pourbaix diagrams to a 20-year tubing calculation.</li>
+    </ol>
+    <h2 id="case">The X65 pipeline case</h2>
+    <p>Inspection finds internal thinning in a water-wet API 5L X65 produced-water line at 60 °C and 100 bar absolute. CO₂ partial pressure is 5 bar and chloride is 30,000 mg/L. Assume zero dissolved oxygen, zero H₂S and no inhibitor.</p>
+    <p>Start at the pipe wall. One iron atom enters the water as Fe²⁺ and leaves two electrons behind. The electrons travel through the steel to a site where hydrogen ions can accept them. The surrounding brine carries the ionic current that closes the circuit.</p>
     <figure>
       <img src="images/cell.svg" width="680" height="320" alt="Iron leaves the anode as Fe²⁺. Two electrons travel through steel to a cathode where hydrogen ions form hydrogen gas.">
       <figcaption>Both reactions can take place on one steel surface. Electrons move through the steel and ions carry current through the water.</figcaption>
@@ -40,7 +49,7 @@
         <tr><th scope="row">Overall</th><td>\(\ce{Fe + 2H+ -> Fe^2+ + H2}\)</td></tr>
       </tbody>
     </table>
-    <p>Each iron atom that dissolves leaves two electrons in the steel. Sustained dissolution needs a reaction that consumes them. Hydrogen ions can do that even after oxygen has been removed. The anode, cathode, metallic path and electrolyte together form a corrosion cell.</p>
+    <p>Each part of the corrosion cell has a role. Iron dissolves at the <strong>anode</strong> and hydrogen evolves at the <strong>cathode</strong>. The <strong>steel</strong> carries electrons and the <strong>electrolyte</strong> carries ions.</p>
     <h2>Where the hydrogen ions come from</h2>
     <p>Some dissolved CO₂ hydrates to carbonic acid. As hydrogen ions are consumed near the surface, acid dissociation can replenish them.</p>
     <p>\[\begin{aligned}
@@ -50,7 +59,8 @@
     \end{aligned}\]</p>
 
     <p>The simplified cathodic reaction above captures the charge balance. The supply of reactants also depends on buffering, transport and local pH. <a href="https://www.sciencedirect.com/science/article/pii/S0010938X19309680">Kahyarian and Nešić’s study of mild steel</a> explores this distinction at elevated CO₂ pressures.</p>
-    <p>Hydrogen can first adsorb on the surface as atomic hydrogen, H<sub>ads</sub>. Two adsorbed atoms can combine to form H₂. Some hydrogen can instead enter the metal. H₂S can promote hydrogen entry, which helps explain the importance of susceptible microstructures and tensile stress in sulfide stress cracking. A wall-loss measurement alone cannot establish resistance to cracking.</p>
+    <h3>From surface hydrogen to cracking</h3>
+    <p>Hydrogen first adsorbs on the surface as atomic hydrogen, H<sub>ads</sub>. Two adsorbed atoms can combine and leave as H₂. Some hydrogen can enter the steel. This is the connection to TM0177. In sour service, H₂S can promote hydrogen entry, and a susceptible microstructure under tensile stress can crack.</p>
 
     <h2>Small anodes and large cathodes</h2>
     <p>Ferrite can dissolve preferentially in a ferrite–pearlite steel. The remaining cementite (Fe₃C) network provides sites for cathodic reactions. This local coupling is called <em>microgalvanic corrosion</em>. Siderite (FeCO₃), by contrast, precipitates from solution when conditions permit. Its coverage and adherence influence how well it protects the surface.</p>
@@ -58,8 +68,10 @@
       <a href="images/x65-sem.jpg"><img src="images/x65-sem.jpg" width="1750" height="1298" alt="Scanning electron micrographs of exposed porous cementite on the left and closely packed iron carbonate crystals on the right. The bottom panels show cross sections."></a>
       <figcaption>Two X65 coupons exposed under different conditions. Panels a and c show cementite after 24 hours at pH 3.8 and 50 °C. Panels b and d show siderite after 20 hours at pH 6.8 and 80 °C. <a href="https://eprints.whiterose.ac.uk/id/eprint/192759/17/1-s2.0-S0010938X22006801-main.pdf#page=6">Owen et al. (2022), Fig. 4</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
     </figure>
-    <p>Local penetration depends on anodic current density, \(i_\mathrm{a} = \frac{I}{A_\mathrm{a}}\). Spread 100 mA over 100 cm² and the density is 1 mA/cm². Concentrate that same current on 1 cm² and it rises to 100 mA/cm². The example holds total current fixed to isolate the area effect. In a real couple, polarization and electrolyte resistance also change the current.</p>
-    <p>A small exposed patch of carbon steel electrically connected to a large passive stainless surface can therefore suffer intense local attack. A coating defect on the anodic member can create exactly this geometry.</p>
+    <h3>Worked example · same current, smaller anode</h3>
+    <p>Hold total current at 100 mA to isolate the area effect. Spread it over a 100 cm² anode and the density is 1 mA/cm². Concentrate it on 1 cm² and the density rises to 100 mA/cm². In service, polarization and electrolyte resistance can also change the total current.</p>
+    <p>A small exposed patch of carbon steel electrically connected to a large passive stainless surface can therefore suffer intense local attack. A coating defect on the anodic member can create this geometry.</p>
+    <p class="takeaway"><strong>Remember.</strong> Oxygen-free brine can sustain corrosion through hydrogen evolution. Attack concentrates where the anodic current flows through a small area.</p>
     </article>
   </main>
 </body>

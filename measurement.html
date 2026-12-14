@@ -26,6 +26,7 @@
     </header>
     <article id="measurement">
     <h1>From Tafel slopes to inhibitor performance</h1>
+    <p class="lesson-goal">Use a measured polarization curve to estimate corrosion current and identify which reactions an inhibitor slows.</p>
     <h2>Exchange current and corrosion current</h2>
     <p>At the equilibrium potential of one reversible reaction, its forward and reverse current densities have equal magnitudes. That magnitude is the <strong>exchange current density, i₀</strong>. A larger i₀ means faster exchange at equilibrium for that reaction on that surface. At the mixed potential, <strong>i<sub>corr</sub></strong> describes the coupled corrosion process.</p>
     <p>For a simple charge-transfer step, the Butler–Volmer relation gives the net current density of one electrode reaction as</p>
@@ -33,15 +34,20 @@
     <p>The α terms are transfer coefficients. At \(\eta=0\) the terms cancel. Sufficiently far from equilibrium, one exponential can dominate. Under activation control this leads to the Tafel approximations, with both slope magnitudes taken as positive.</p>
     <p>\[\begin{aligned}\eta_\mathrm{a} &amp;\approx \beta_\mathrm{a}\log_{10}\!\left(\frac{i_\mathrm{a}}{i_0}\right) \\[5pt] \eta_\mathrm{c} &amp;\approx -\beta_\mathrm{c}\log_{10}\!\left(\frac{|i_\mathrm{c}|}{i_0}\right)\end{aligned}\]</p>
 
-    <p>A slope of 60 mV per decade means that 120 mV of anodic overpotential corresponds to two decades, or 100 times i₀. With a slope of 120 mV per decade, the same overpotential corresponds to ten times i₀.</p>
+    <h3>Worked example · a tenfold change in current</h3>
+    <p>Divide the anodic overpotential by the Tafel slope. With 120 mV of overpotential and a 60 mV-per-decade slope, the result is two decades. The current is therefore 10², or 100 times i₀. With a slope of 120 mV per decade, the same overpotential gives one decade, or ten times i₀.</p>
 
     <h2>Reading a measured curve</h2>
     <figure>
       <a href="images/x65-polarization.jpg"><img src="images/x65-polarization.jpg" width="900" height="727" alt="Potential against log current density for bare X65, iron, and X65 with cementite or iron carbonate layers. The branches follow different paths."></a>
       <figcaption>Measured curves after 15 minutes in CO₂-saturated 1 wt% NaCl at pH 5 and 50 °C. The legend gives the earlier preparation conditions for the two layered surfaces. <a href="https://eprints.whiterose.ac.uk/id/eprint/192759/17/1-s2.0-S0010938X22006801-main.pdf#page=7">Owen et al. (2022), Fig. 6</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
     </figure>
-    <p>The instrument measures the net current. Near E<sub>corr</sub> the opposing partial currents almost cancel, so the measured magnitude approaches zero. The leftmost point of a trace therefore cannot be read as i<sub>corr</sub>. Tafel extrapolation extends the suitable straight parts of the branches toward their intersection.</p>
-    <p>Before fitting, check the units, exposed area, reference electrode, open-circuit stability, scan rate and uncompensated solution resistance. Exclude regions dominated by transport limits, changing films, passivation or localized attack. A curve without credible Tafel regions may need a different interpretation.</p>
+    <ol>
+      <li>Read potential on the vertical axis and log current density on the horizontal axis. Confirm the reference electrode and the units.</li>
+      <li>Locate E<sub>corr</sub> near the turn of a trace. The instrument measures net current, which approaches zero as the opposing partial currents cancel.</li>
+      <li>Look for straight segments away from that turn. A transport plateau, changing film or onset of pitting calls for a different interpretation of that region.</li>
+      <li>Extrapolate credible Tafel segments to estimate i<sub>corr</sub>. Before fitting, also check exposed area, open-circuit stability, scan rate and uncompensated solution resistance.</li>
+    </ol>
 
     <h2>Linear polarization resistance</h2>
     <p>Near E<sub>corr</sub>, the local slope \(\mathrm{d}E/\mathrm{d}i\) of potential against net current density gives the area-normalized polarization resistance R<sub>p</sub> in Ω·cm². Under the Stern–Geary assumptions,</p>
@@ -72,8 +78,10 @@
     </table>
     <p>An adsorbed organic film can block both anodic and cathodic sites. The often cited 85 mV shift is a rule of thumb. Branch shapes, measured rates and surface evidence carry more information than a shift alone.</p>
     <p>\[\mathrm{Efficiency}=\left(1-\frac{i_\mathrm{treated}}{i_\mathrm{blank}}\right)\times100\%\]</p>
+    <h3>Worked example · small potential shift, large current reduction</h3>
     <p>In a <a href="https://pubs.acs.org/doi/10.1021/acsomega.6c04652">study of an amide inhibitor on X65 in CO₂-saturated 1 wt% NaCl</a>, 300 ppm lowered the polarization-derived current density from 91.78 to 30.21 µA/cm². The reported efficiency was 67.09% even though E<sub>corr</sub> moved only from −619.7 to −621.6 mV. The highest impedance-based efficiency after 24 hours occurred at 500 ppm. Method and exposure time matter when comparing doses.</p>
     <p>Average current can fall while a few uncovered sites keep dissolving. Inhibitor assessment also needs surface examination, pit depths, film persistence, compatibility and performance during interruptions.</p>
+    <p class="takeaway"><strong>Remember.</strong> Compare both branches at the same potentials and use i<sub>corr</sub> to estimate the rate change. The shift in E<sub>corr</sub> is one clue about which branch changed.</p>
     </article>
   </main>
 </body>

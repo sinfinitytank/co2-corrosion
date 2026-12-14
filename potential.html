@@ -26,8 +26,10 @@
     </header>
     <article id="potential">
     <h1>Free energy, electrode potentials and pH</h1>
-    <p>Thermodynamics predicts the direction in which a reaction can proceed. Kinetics determines the rate. Aluminium illustrates the distinction. Oxidation is energetically favourable, yet an intact oxide film can slow further attack dramatically.</p>
-    <p>When both half-cell potentials are written as reduction potentials,</p>
+    <p class="lesson-goal">Use free energy and electrode potentials to predict which reactions the X65 surface can sustain.</p>
+    <h2>Reaction direction and rate</h2>
+    <p>Think of a boulder on a hillside. The hillside gives it a direction to move and an obstacle can slow its progress. For aluminium, oxidation is energetically favourable and an intact oxide film slows further attack. Thermodynamics gives the direction. Kinetics gives the rate.</p>
+    <p>Use reduction potentials for both half-cells. Subtract the anode value from the cathode value to get the cell potential.</p>
     <p>\[\begin{aligned} E_\mathrm{cell} &amp;= E_\mathrm{cathode} - E_\mathrm{anode} \\ \Delta G &amp;= -n F E_\mathrm{cell}\end{aligned}\]</p>
 
     <p>Here n is the number of electrons transferred in the balanced reaction and F is approximately 96,485 C/mol of electrons. A positive cell potential gives a negative Gibbs free energy change for the forward reaction. At equilibrium, ΔG is zero.</p>
@@ -42,9 +44,17 @@
         <tr><td>\(\ce{Cu^2+ + 2e- -> Cu}\)</td><td>+0.34 V</td></tr>
       </tbody>
     </table>
-    <p>For iron dissolving while hydrogen evolves, \(E^\circ_\mathrm{cell} = 0 - (-0.44) = 0.44\,\mathrm{V}\). The free energy change per mole of iron is</p>
-    <p>\[\begin{aligned} \Delta G^\circ &amp;\approx -2 \times 96{,}485 \times 0.44 \\ &amp;\approx -84.9\,\mathrm{kJ/mol}.\end{aligned}\]</p>
-    <p>These standard conditions differ from the produced-water example.</p>
+    <h3>Worked example · iron dissolution and hydrogen evolution</h3>
+    <ol>
+      <li>Use the hydrogen reduction potential for the cathode and the iron reduction potential for the anode.
+        \[E^\circ_\mathrm{cell}=0-(-0.44)=0.44\,\mathrm{V}\]
+      </li>
+      <li>Iron transfers two electrons per atom. Substitute into the free energy equation.
+        \[\begin{aligned} \Delta G^\circ &amp;\approx -2 \times 96{,}485 \times 0.44 \\ &amp;\approx -84.9\,\mathrm{kJ/mol}.\end{aligned}\]
+      </li>
+    </ol>
+    <p>The negative value favours dissolution coupled to hydrogen evolution under standard conditions. The Nernst equation lets us account for pH and iron activity in the brine.</p>
+    <h3>Electrode potentials in the field</h3>
     <p>A galvanic series ranks measured corrosion potentials of actual materials in a specified electrolyte. In seawater, a suitably active zinc alloy can supply electrons to steel and dissolve sacrificially. Alloy composition, surface films and oxygen availability all affect the ranking.</p>
     <p>Laboratories often use Ag/AgCl or a saturated calomel electrode. Field surveys may use Cu/CuSO₄. A potential needs its reference, temperature and, where relevant, filling solution. Convert values to a common scale before comparing them.</p>
 
@@ -52,13 +62,15 @@
     <p>\[E=E^\circ-\frac{RT}{nF}\ln Q\]</p>
     <p>R is 8.314 J/(mol·K), T is absolute temperature and Q is the reaction quotient using activities. At 25 °C, \(\frac{RT}{nF}\ln Q\) becomes \(\frac{0.05916}{n}\log_{10} Q\) in volts. In concentrated brine, ion activity can differ substantially from the numerical concentration in mol/L.</p>
     <p>For hydrogen at unit relative fugacity and for pure iron, respectively, the two potentials in volts versus SHE become</p>
-    <p>\[\begin{aligned}E_\mathrm{H} &amp;= -0.05916\,\mathrm{pH} \\ E_\mathrm{Fe} &amp;\approx -0.440 \\ &amp;\quad +0.02958\log_{10}a(\ce{Fe^2+})\end{aligned}\]</p>
+    <p>\[\begin{aligned}E_\mathrm{H} &amp;= -0.05916\,\mathrm{pH} \\ E_\mathrm{Fe} &amp;\approx -0.440 + 0.02958\log_{10}a(\ce{Fe^2+})\end{aligned}\]</p>
 
     <figure>
       <img src="images/equilibrium.png" width="1400" height="796" alt="Hydrogen potential decreases with pH while the iron equilibrium potential stays at about −617 mV for fixed ferrous activity. At pH 4 the operating potential falls between them.">
       <figcaption>Separate half-reaction equilibria at 25 °C. The graph holds Fe²⁺ activity fixed and ignores precipitation. The black point is a hypothetical measured potential.</figcaption>
     </figure>
-    <p>Raising pH from 4 to 6 shifts the hydrogen equilibrium from −237 to −355 mV. Raising Fe²⁺ activity from 10⁻⁶ to 10⁻² shifts the iron equilibrium from −617 to −499 mV. Either change alone narrows the driving potential by about 118 mV. Neither change gives a corrosion rate by itself.</p>
+    <h3>Worked example · the effect of pH and dissolved iron</h3>
+    <p>Raise pH from 4 to 6 at fixed Fe²⁺ activity. The hydrogen equilibrium moves from −237 to −355 mV, about 118 mV lower. Now restore pH to 4 and raise Fe²⁺ activity from 10⁻⁶ to 10⁻². The iron equilibrium moves from −617 to −499 mV, about 118 mV higher. Each change narrows the gap between the two equilibria.</p>
+    <p class="takeaway"><strong>Remember.</strong> The equilibrium potentials show which directions the reactions can take. Their rates come from the polarization curves in the next lesson.</p>
     <p><a href="https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium">OpenStax covers the derivation and equilibrium calculations.</a></p>
     </article>
   </main>

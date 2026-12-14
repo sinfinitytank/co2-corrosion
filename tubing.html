@@ -26,6 +26,8 @@
     </header>
     <article id="tubing">
     <h1>Worked example · 20 years of production tubing service</h1>
+    <p class="lesson-goal">Combine polarization measurements, Faraday’s law and inhibitor availability to screen a corrosion allowance.</p>
+    <h2>Case setup</h2>
     <p>A hypothetical oil well has 10 mm nominal carbon steel tubing and a 3 mm corrosion allowance for 20 years. The well operates at 60 °C with 5 bar CO₂ partial pressure, 40,000 mg/L chloride, 80% water cut, negligible oxygen and no H₂S.</p>
     <p>The laboratory data below are illustrative. Both potentials use the same reference. The calculation assumes uniform attack and constant rates within each operating state.</p>
     <table>
@@ -37,17 +39,30 @@
         <tr><th scope="row">R<sub>p</sub></th><td>200 Ω·cm²</td><td>4,000 Ω·cm²</td></tr>
       </tbody>
     </table>
-    <h2>From resistance to metal loss</h2>
-    <p>The slopes give the Stern–Geary coefficient</p>
-    <p>\[B=\frac{60\times120}{2.303(60+120)}\approx17.37\,\mathrm{mV}.\]</p>
-    <p>Dividing 0.01737 V by each resistance gives about 86.85 and 4.34 µA/cm². The corrosion potential shifts by only 10 mV while resistance increases twentyfold.</p>
-    <p>Using the iron conversion gives approximately <strong>1.008 mm/year untreated</strong> and <strong>0.0504 mm/year inhibited</strong>. The inhibitor reduces the rate by 95% while effective. Continuous protection would consume about 1.01 mm of the allowance in 20 years. The untreated linear projection of 20.16 mm exceeds the original wall, so penetration would occur earlier if that rate persisted.</p>
-    <h2>Efficiency and availability</h2>
+    <h2>1. Convert resistance to wall-loss rate</h2>
+    <ol>
+      <li><strong>Find the Stern–Geary coefficient.</strong> Both tests give the same Tafel slopes.
+        \[B=\frac{60\times120}{2.303(60+120)}\approx17.37\,\mathrm{mV}\]
+      </li>
+      <li><strong>Divide by polarization resistance.</strong> Use 0.01737 V and each R<sub>p</sub> to get the corrosion current densities.
+        \[\begin{aligned}
+        i_\mathrm{untreated} &amp;\approx 86.85\,\mathrm{\mu A/cm^2} \\
+        i_\mathrm{inhibited} &amp;\approx 4.34\,\mathrm{\mu A/cm^2}
+        \end{aligned}\]
+      </li>
+      <li><strong>Convert current density to penetration.</strong> The iron conversion gives approximately <strong>1.008 mm/year untreated</strong> and <strong>0.0504 mm/year inhibited</strong>. The inhibitor reduces the rate by about 95% while it is effective.</li>
+    </ol>
+    <p>Continuous protection would consume about 1.01 mm of the allowance in 20 years. The untreated linear projection of 20.16 mm exceeds the original wall, so penetration would occur earlier if that rate persisted.</p>
+    <h2>2. Account for interruptions in protection</h2>
     <p>Efficiency describes the reduction while the treatment works. Availability is the fraction of service time with effective protection. If the film provides no residual protection during outages, the time-weighted rate is</p>
-    <p>\[\bar r = A\,r_\mathrm{inhibited} + (1-A)\,r_\mathrm{untreated}\]</p>
-    <p>Here \(A\) is the fraction of time protected and \(\bar r\) is the mean corrosion rate.</p>
+    <p>\[\bar r = A\,r_\mathrm{i} + (1-A)\,r_\mathrm{u}\]</p>
+    <p>Here \(A\) is the fraction of time protected, \(r_\mathrm{i}\) is the inhibited rate, \(r_\mathrm{u}\) is the untreated rate and \(\bar r\) is the mean rate.</p>
     <p>At 90% availability, the tubing spends the equivalent of 18 years protected and two years unprotected. The contributions to wall loss in millimetres are</p>
-    <p>\[\begin{aligned} \Delta h_\mathrm{protected}&amp;=18\times0.0504=0.9072\\ \Delta h_\mathrm{outages}&amp;=2\times1.008=2.016\\ \Delta h_\mathrm{total}&amp;=0.9072+2.016\\&amp;\approx2.92\,\mathrm{mm}.\end{aligned}\]</p>
+    <ol>
+      <li>Protected time adds 18 × 0.0504 = 0.9072 mm.</li>
+      <li>Unprotected time adds 2 × 1.008 = 2.016 mm.</li>
+      <li>Together they give approximately 2.92 mm over 20 years.</li>
+    </ol>
     <p><strong>Those two years account for more than two-thirds of the projected loss.</strong></p>
     <figure>
       <img src="images/availability.png" width="1400" height="796" alt="The 20-year projection decreases from 4.84 mm at 80 percent availability to 1.01 mm at continuous protection. At 90 percent the projected loss is just below 3 mm.">
@@ -64,7 +79,9 @@
         <tr><td>80%</td><td>0.2419</td><td>4.84</td></tr>
       </tbody>
     </table>
-    <p>At 90% availability, the projected 2.92 mm leaves only about 0.08 mm of the allowance. At 85% the projection exceeds it. This preliminary calculation cannot qualify the tubing for service. A materials decision also needs actual wetting and flow conditions, realistic outage and film-persistence data, long-duration testing, pit depths, cracking assessment, minimum structural wall, inspection capability and comparison with corrosion-resistant alloys.</p>
+    <h2>3. Interpret the remaining margin</h2>
+    <p>At 90% availability, the projected 2.92 mm leaves only about 0.08 mm of the allowance. At 85% the projection exceeds it. For a service decision, combine this uniform-corrosion screen with wetting and flow conditions, outage and film-persistence data, long-duration testing, pit depths, cracking assessment, minimum structural wall, inspection capability and comparison with corrosion-resistant alloys.</p>
+    <p class="takeaway"><strong>Remember.</strong> Efficiency describes how well the inhibitor works while present. Availability determines how often the well benefits from that reduction.</p>
 
     <h2 id="resources">Further reading and visual tools</h2>
     <ul>
