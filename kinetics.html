@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Mixed potential and polarization curves · CO₂ corrosion</title>
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="course.css">
+  <script defer src="katex/katex.min.js"></script>
+  <script defer src="katex/mhchem.min.js"></script>
+  <script defer src="katex/auto-render.min.js"></script>
+  <script defer src="course.js"></script>
+</head>
+<body>
+  <aside>
+    <button id="menu" aria-controls="outline" aria-expanded="false">☰ Course</button>
+    <a class="brand" href="index.html">CO₂ corrosion</a>
+    <small>Upstream production and CCS</small>
+    <nav id="outline" aria-label="Course outline"></nav>
+  </aside>
+  <main>
+    <header>
+      <span>Day 1 · Module 1.1 · Topic 3 of 8</span>
+      <nav class="pager" aria-label="Topic navigation"></nav>
+    </header>
+    <article id="kinetics">
+    <h1>Mixed potential and polarization curves</h1>
+    <p>A voltmeter can show a steady open-circuit potential while the specimen steadily loses mass. At the corrosion potential, E<sub>corr</sub>, electrons leave anodic sites as fast as cathodic sites consume them. The external current is zero. The internal reactions continue.</p>
+    <p>For two reactions on the same nominal area, with anodic current positive and cathodic current negative,</p>
+    <p>\[\begin{aligned} i_\mathrm{a}+i_\mathrm{c} &amp;=0 \\ i_\mathrm{corr} &amp;= i_\mathrm{a}=|i_\mathrm{c}|\end{aligned}\quad\text{at } E_\mathrm{corr}.\]</p>
+    <p>With separate electrodes of unequal size, balance total currents before dividing by the relevant areas. With several cathodic reactions, add their currents.</p>
+    <figure>
+      <img src="images/evans.png" width="1400" height="796" alt="An Evans diagram with rising anodic and falling cathodic lines intersecting at 100 microamps per square centimetre and minus 450 millivolts.">
+      <figcaption>Idealized Evans diagram. Read the potential vertically and the magnitude of the partial current density horizontally. Each step of one decade on the horizontal axis multiplies the current density by ten.</figcaption>
+    </figure>
+    <p>Two specimens can have the same E<sub>corr</sub> but very different i<sub>corr</sub>. Both branches can move toward smaller currents while their intersection stays at nearly the same potential.</p>
+
+    <h2>Polarization and overpotential</h2>
+    <p>Polarization describes the change in electrode potential associated with current. For a particular reaction its overpotential is \(\eta=E-E_\mathrm{eq}\). Each reaction has its own equilibrium potential, even on the same surface.</p>
+    <p>At pH 4 in the 25 °C example, a steel surface at −450 mV versus SHE has the following overpotentials in millivolts.</p>
+    <p>\[\begin{aligned} \eta_\mathrm{Fe} &amp;=-450-(-617)=+167\\ \eta_\mathrm{H} &amp;=-450-(-237)=-213\end{aligned}\]</p>
+    <p>The signs favour iron oxidation and hydrogen reduction simultaneously.</p>
+
+    <h2>Charge transfer and mass transport</h2>
+    <p><strong>Activation polarization</strong> arises because an interfacial reaction must overcome an energy barrier. The surface material, adsorbed species and temperature affect how quickly charge crosses the interface.</p>
+    <p><strong>Concentration polarization</strong> develops when consumption or production changes the composition at the surface. For a single reactant supplied across a stagnant diffusion layer, the limiting current density magnitude is approximately</p>
+    <p>\[i_\mathrm{L}=\frac{nFDC_\mathrm{bulk}}{\delta}\]</p>
+    <p>D is diffusivity, C<sub>bulk</sub> is bulk concentration and δ is the effective diffusion layer thickness. Faster flow can reduce δ and increase the limiting current. Oxygen reduction in aerated water is a familiar example. In CO₂ brine, buffering, changing wetting and damage to a surface film can also produce flow dependence.</p>
+    <p>In a polarization plot with current on the horizontal axis, a transport limit appears as a nearly vertical branch. The potential continues to change while the current barely increases. A Tafel fit through this region would be misleading.</p>
+    </article>
+  </main>
+</body>
+</html>

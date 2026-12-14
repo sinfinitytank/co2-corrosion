@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Passive films and chloride pitting · CO₂ corrosion</title>
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="course.css">
+  <script defer src="katex/katex.min.js"></script>
+  <script defer src="katex/mhchem.min.js"></script>
+  <script defer src="katex/auto-render.min.js"></script>
+  <script defer src="course.js"></script>
+</head>
+<body>
+  <aside>
+    <button id="menu" aria-controls="outline" aria-expanded="false">☰ Course</button>
+    <a class="brand" href="index.html">CO₂ corrosion</a>
+    <small>Upstream production and CCS</small>
+    <nav id="outline" aria-label="Course outline"></nav>
+  </aside>
+  <main>
+    <header>
+      <span>Day 1 · Module 1.1 · Topic 5 of 8</span>
+      <nav class="pager" aria-label="Topic navigation"></nav>
+    </header>
+    <article id="pitting">
+    <h1>Passive films and chloride pitting</h1>
+    <p>Stainless steel can develop a continuous oxide film only a few nanometres thick. A typical 316L film has a chromium-rich inner barrier and a more hydroxylated outer layer. <a href="https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2019.00232/full">Surface analysis of 316L</a> shows how exposure changes chromium and molybdenum enrichment.</p>
+    <p>Fresh metal exposed by a scratch can oxidize and rebuild this barrier when the local potential and chemistry allow it. Acidic, chloride-rich liquid inside a pit or crevice can hinder repair. The precipitated iron carbonate layer on carbon steel forms by a different mechanism.</p>
+    <h2>From active dissolution to breakdown</h2>
+    <ol>
+      <li>In the active region, anodic current rises with increasing potential.</li>
+      <li>The peak at the active-to-passive transition defines the critical passivation current density, i<sub>crit</sub>. Once a barrier spreads over the surface, current falls.</li>
+      <li>Across the passive range, a small passive current, i<sub>pass</sub>, persists. A specimen already passive at open circuit may show no active peak on the forward scan.</li>
+      <li>A sharp current rise can indicate stable pits, transpassive dissolution or oxygen evolution. Microscopy helps distinguish these mechanisms.</li>
+    </ol>
+
+    <h2>How a pit sustains itself</h2>
+    <figure>
+      <img src="images/pit.svg" width="680" height="320" alt="A cavity below a break in the passive film contains dissolved metal ions, chloride and hydrogen ions. The surrounding passive surface supports cathodic current.">
+      <figcaption>A growing pit can sustain a much more acidic solution than the liquid outside it. The film thickness is exaggerated for clarity.</figcaption>
+    </figure>
+    <p>A local weakness, such as a dissolving inclusion, can expose a tiny anodic area. Dissolution releases metal ions into the cavity. Chloride migrates inward to maintain charge balance. Hydrolysis releases hydrogen ions, as illustrated for a divalent metal ion M²⁺.</p>
+    <p>\[\ce{M^2+ + H2O &lt;=> MOH+ + H+}\]</p>
+    <p>Restricted mixing retains the acidic, chloride-rich solution. That environment accelerates dissolution, which supplies more metal ions. The larger surrounding surface can sustain the cathodic reaction. This feedback connects pit growth to the small-anode effect.</p>
+    <p><strong>Metastable pits</strong> produce transient current spikes and then repassivate. <strong>Stable pits</strong> sustain aggressive chemistry despite dilution. In a simple one-dimensional model, the product of local current density and diffusion length, \(i\times x\), describes the competition between dissolution and transport. Its critical value depends on the alloy and environment.</p>
+
+    <h2>Cyclic potentiodynamic polarization</h2>
+    <p>The forward scan raises potential until breakdown. The reverse scan lowers it after pits have formed. When the reverse current remains higher at the same potential, the loop records continuing attack at sites opened earlier in the test.</p>
+    <figure>
+      <a href="images/304l-polarization.png"><img src="images/304l-polarization.png" width="2343" height="1719" alt="Cyclic polarization of 304L in sodium chloride. The reverse trace carries more current than the forward scan and closes the loop below the pitting potential."></a>
+      <figcaption>304L stainless steel in 3.5% NaCl. Here potential runs horizontally and current in amperes runs vertically. E<sub>PP</sub> marks the protection potential. <a href="https://www.mdpi.com/1996-1944/18/1/167">Cieślik et al. (2025), Fig. 3 and Table 2</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th scope="col">Mean potential</th><th scope="col">vs Ag/AgCl</th><th scope="col">Interpretation</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">E<sub>corr</sub></th><td>−260 mV</td><td>Free corrosion</td></tr>
+        <tr><th scope="row">E<sub>pit</sub></th><td>+180 mV</td><td>Forward breakdown criterion</td></tr>
+        <tr><th scope="row">E<sub>PP</sub></th><td>−70 mV</td><td>Reverse protection criterion</td></tr>
+      </tbody>
+    </table>
+    <p>The difference between breakdown and free corrosion is 440 mV. The protection potential is only 190 mV above free corrosion. The 250 mV between protection and breakdown is significant because existing pits may keep growing there even when fresh initiation is less likely.</p>
+    <p>Repassivation potential (E<sub>rp</sub>) depends on how the reverse scan or hold defines arrest. A reported protection potential is one operational measure. Scan rate, reversal current, surface condition, temperature and chloride level matter. The values above cannot establish a service limit for production tubing or a CCS stream with a different water chemistry.</p>
+    </article>
+  </main>
+</body>
+</html>

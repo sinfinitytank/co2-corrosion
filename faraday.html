@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Faraday’s law and wall loss · CO₂ corrosion</title>
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="course.css">
+  <script defer src="katex/katex.min.js"></script>
+  <script defer src="katex/mhchem.min.js"></script>
+  <script defer src="katex/auto-render.min.js"></script>
+  <script defer src="course.js"></script>
+</head>
+<body>
+  <aside>
+    <button id="menu" aria-controls="outline" aria-expanded="false">☰ Course</button>
+    <a class="brand" href="index.html">CO₂ corrosion</a>
+    <small>Upstream production and CCS</small>
+    <nav id="outline" aria-label="Course outline"></nav>
+  </aside>
+  <main>
+    <header>
+      <span>Day 1 · Module 1.1 · Topic 7 of 8</span>
+      <nav class="pager" aria-label="Topic navigation"></nav>
+    </header>
+    <article id="faraday">
+    <h1>Faraday’s law and wall loss</h1>
+    <p>Every mole of iron that dissolves as Fe²⁺ transfers two moles of electrons. If all the anodic charge goes into that reaction, the mass lost is proportional to the charge passed.</p>
+    <p>For constant current, charge, mass loss and mean thickness loss \(\Delta h\) follow in sequence.</p>
+    <p>\[Q=It,\qquad m=\frac{QM}{nF},\qquad \Delta h=\frac{m}{\rho A}\]</p>
+
+    <p>Here Q is electric charge in coulombs, I is dissolution current in amperes, t is time in seconds, M is molar mass, ρ is density and A is exposed area. If current varies, integrate it over time.</p>
+    <h2>A 24-hour coupon exposure</h2>
+    <p>Take a 10 cm² coupon with a steady corrosion current density of 100 µA/cm². Approximate the steel as iron dissolving to Fe²⁺, with \(M=55.845\,\mathrm{g/mol}\) and \(\rho=7.87\,\mathrm{g/cm^3}\).</p>
+    <ol>
+      <li>Current \[I=100\times10^{-6}\times10=0.001\,\mathrm{A}\]</li>
+      <li>Charge \[Q=0.001\times86{,}400=86.4\,\mathrm{C}\]</li>
+      <li>Mass loss \[m=\frac{86.4\times55.845}{2\times96{,}485}\approx25.0\,\mathrm{mg}\]</li>
+      <li>Mean thickness loss \[\begin{aligned}\Delta h&amp;=\frac{0.0250}{7.87\times10}\,\mathrm{cm}\\&amp;\approx 0.00318\,\mathrm{mm}\end{aligned}\]</li>
+
+      <li>At a constant rate for 365 days, this corresponds to <strong>1.16 mm/year</strong>.</li>
+    </ol>
+    <h2>Equivalent weight and unit conversions</h2>
+    <p>Equivalent weight (EW) is the mass dissolved per mole of electrons transferred. For a pure metal \(\mathrm{EW}=M/n\). Iron dissolving to Fe²⁺ gives 27.92 g per equivalent. Dissolution to Fe³⁺ gives 18.62. For an alloy with participating mass fractions f<sub>j</sub>, molar masses M<sub>j</sub> and valencies n<sub>j</sub>,</p>
+    <p>\[\mathrm{EW}=\left(\sum_j\frac{f_j n_j}{M_j}\right)^{-1}\]</p>
+    <p>With i<sub>corr</sub> in µA/cm² and ρ in g/cm³, the uniform corrosion rate in mm/year is approximately \(0.00327\,i_\mathrm{corr}\frac{\mathrm{EW}}{\rho}\). The <a href="https://store.astm.org/g0102-23.html">ASTM G102 practice</a> covers conversions from electrochemical measurements. Selective dissolution and uncertain valencies complicate the calculation for alloys.</p>
+    <p>For the Fe²⁺ approximation, each 1 µA/cm² corresponds to about <strong>0.0116 mm/year</strong>. This conversion gives a mean penetration rate over the area used in the calculation.</p>
+    <h2>Comparing a coupon with an electrochemical estimate</h2>
+    <p>A cleaned coupon measures accumulated mass loss over the exposure. For corrected mass loss W in mg, exposed area A in cm², exposure t in hours and density ρ in g/cm³, the average rate in mm/year is \(\frac{87.6\,W}{\rho At}\). A short polarization measurement samples conditions near the time of the test. Surface films and changing water chemistry can make the two averages differ.</p>
+    <p>If the same volume loss occurs over only 1% of the surface, its mean depth over that patch is 100 times the whole-surface average. Maximum pit depth requires a separate measurement.</p>
+    </article>
+  </main>
+</body>
+</html>

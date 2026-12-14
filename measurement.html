@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>From Tafel slopes to inhibitor performance · CO₂ corrosion</title>
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="course.css">
+  <script defer src="katex/katex.min.js"></script>
+  <script defer src="katex/mhchem.min.js"></script>
+  <script defer src="katex/auto-render.min.js"></script>
+  <script defer src="course.js"></script>
+</head>
+<body>
+  <aside>
+    <button id="menu" aria-controls="outline" aria-expanded="false">☰ Course</button>
+    <a class="brand" href="index.html">CO₂ corrosion</a>
+    <small>Upstream production and CCS</small>
+    <nav id="outline" aria-label="Course outline"></nav>
+  </aside>
+  <main>
+    <header>
+      <span>Day 1 · Module 1.1 · Topic 4 of 8</span>
+      <nav class="pager" aria-label="Topic navigation"></nav>
+    </header>
+    <article id="measurement">
+    <h1>From Tafel slopes to inhibitor performance</h1>
+    <h2>Exchange current and corrosion current</h2>
+    <p>At the equilibrium potential of one reversible reaction, its forward and reverse current densities have equal magnitudes. That magnitude is the <strong>exchange current density, i₀</strong>. A larger i₀ means faster exchange at equilibrium for that reaction on that surface. At the mixed potential, <strong>i<sub>corr</sub></strong> describes the coupled corrosion process.</p>
+    <p>For a simple charge-transfer step, the Butler–Volmer relation gives the net current density of one electrode reaction as</p>
+    <p>\[i=i_0\left[e^{\dfrac{\alpha_\mathrm{a}nF\eta}{RT}}-e^{-\dfrac{\alpha_\mathrm{c}nF\eta}{RT}}\right]\]</p>
+    <p>The α terms are transfer coefficients. At \(\eta=0\) the terms cancel. Sufficiently far from equilibrium, one exponential can dominate. Under activation control this leads to the Tafel approximations, with both slope magnitudes taken as positive.</p>
+    <p>\[\begin{aligned}\eta_\mathrm{a} &amp;\approx \beta_\mathrm{a}\log_{10}\!\left(\frac{i_\mathrm{a}}{i_0}\right) \\[5pt] \eta_\mathrm{c} &amp;\approx -\beta_\mathrm{c}\log_{10}\!\left(\frac{|i_\mathrm{c}|}{i_0}\right)\end{aligned}\]</p>
+
+    <p>A slope of 60 mV per decade means that 120 mV of anodic overpotential corresponds to two decades, or 100 times i₀. With a slope of 120 mV per decade, the same overpotential corresponds to ten times i₀.</p>
+
+    <h2>Reading a measured curve</h2>
+    <figure>
+      <a href="images/x65-polarization.jpg"><img src="images/x65-polarization.jpg" width="900" height="727" alt="Potential against log current density for bare X65, iron, and X65 with cementite or iron carbonate layers. The branches follow different paths."></a>
+      <figcaption>Measured curves after 15 minutes in CO₂-saturated 1 wt% NaCl at pH 5 and 50 °C. The legend gives the earlier preparation conditions for the two layered surfaces. <a href="https://eprints.whiterose.ac.uk/id/eprint/192759/17/1-s2.0-S0010938X22006801-main.pdf#page=7">Owen et al. (2022), Fig. 6</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+    </figure>
+    <p>The instrument measures the net current. Near E<sub>corr</sub> the opposing partial currents almost cancel, so the measured magnitude approaches zero. The leftmost point of a trace therefore cannot be read as i<sub>corr</sub>. Tafel extrapolation extends the suitable straight parts of the branches toward their intersection.</p>
+    <p>Before fitting, check the units, exposed area, reference electrode, open-circuit stability, scan rate and uncompensated solution resistance. Exclude regions dominated by transport limits, changing films, passivation or localized attack. A curve without credible Tafel regions may need a different interpretation.</p>
+
+    <h2>Linear polarization resistance</h2>
+    <p>Near E<sub>corr</sub>, the local slope \(\mathrm{d}E/\mathrm{d}i\) of potential against net current density gives the area-normalized polarization resistance R<sub>p</sub> in Ω·cm². Under the Stern–Geary assumptions,</p>
+    <p>\[\begin{aligned}B &amp;=\frac{\beta_\mathrm{a}\beta_\mathrm{c}}{2.303(\beta_\mathrm{a}+\beta_\mathrm{c})} \\[6pt] i_\mathrm{corr} &amp;=\frac{B}{R_\mathrm{p}}\end{aligned}\]</p>
+
+    <p>Use slopes in V per decade to obtain B in volts and current density in A/cm². <a href="https://eprints.whiterose.ac.uk/id/eprint/119260/3/Pitting%20and%20uniform%20corrosion%20of%20X65%20carbon%20steel%20in%20sour%20corrosion%20environments-%20The%20Influence%20of%20CO2%20H2S%20and%20Temperature%20%28002%29.pdf#page=9">Pessu, Barker and Neville (2017), Table 3</a>, reported the following results for X65 in 3.5 wt% NaCl under 100% CO₂. Their <a href="https://eprints.whiterose.ac.uk/id/eprint/119260/11/Figures%201-13.pdf#page=2">polarization curves</a> also show the effects of adding H₂S.</p>
+    <table>
+      <thead><tr><th scope="col">Parameter</th><th scope="col">30 °C</th><th scope="col">80 °C</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">β<sub>a</sub> (mV/dec)</th><td>32</td><td>58</td></tr>
+        <tr><th scope="row">β<sub>c</sub> (mV/dec)</th><td>200</td><td>135</td></tr>
+        <tr><th scope="row">B (mV)</th><td>12</td><td>18</td></tr>
+      </tbody>
+    </table>
+    <p>At 30 °C, the slopes give</p>
+    <p>\[B=\frac{32\times200}{2.303(32+200)}\approx 12\,\mathrm{mV}.\]</p>
+    <p>At \(R_\mathrm{p}=100\,\Omega\cdot\mathrm{cm}^2\), this gives 120 µA/cm². Substituting an assumed 26 mV instead gives 260 µA/cm², an increase of about 117% solely from the choice of B.</p>
+
+    <h2>Identifying an inhibitor’s effect</h2>
+    <p>Compare the treated and untreated branches at common potentials under matched conditions. A decrease in current at a given potential points to suppression of that reaction.</p>
+    <table>
+      <thead><tr><th scope="col">Inhibitor type</th><th scope="col">Main change</th><th scope="col">Typical E<sub>corr</sub> shift</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Anodic</th><td>Slower metal dissolution</td><td>More positive</td></tr>
+        <tr><th scope="row">Cathodic</th><td>Slower reduction</td><td>More negative</td></tr>
+        <tr><th scope="row">Mixed</th><td>Both branches suppressed</td><td>May be small</td></tr>
+      </tbody>
+    </table>
+    <p>An adsorbed organic film can block both anodic and cathodic sites. The often cited 85 mV shift is a rule of thumb. Branch shapes, measured rates and surface evidence carry more information than a shift alone.</p>
+    <p>\[\mathrm{Efficiency}=\left(1-\frac{i_\mathrm{treated}}{i_\mathrm{blank}}\right)\times100\%\]</p>
+    <p>In a <a href="https://pubs.acs.org/doi/10.1021/acsomega.6c04652">study of an amide inhibitor on X65 in CO₂-saturated 1 wt% NaCl</a>, 300 ppm lowered the polarization-derived current density from 91.78 to 30.21 µA/cm². The reported efficiency was 67.09% even though E<sub>corr</sub> moved only from −619.7 to −621.6 mV. The highest impedance-based efficiency after 24 hours occurred at 500 ppm. Method and exposure time matter when comparing doses.</p>
+    <p>Average current can fall while a few uncovered sites keep dissolving. Inhibitor assessment also needs surface examination, pit depths, film persistence, compatibility and performance during interruptions.</p>
+    </article>
+  </main>
+</body>
+</html>

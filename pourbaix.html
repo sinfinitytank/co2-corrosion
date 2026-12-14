@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Reading an iron Pourbaix diagram · CO₂ corrosion</title>
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="course.css">
+  <script defer src="katex/katex.min.js"></script>
+  <script defer src="katex/mhchem.min.js"></script>
+  <script defer src="katex/auto-render.min.js"></script>
+  <script defer src="course.js"></script>
+</head>
+<body>
+  <aside>
+    <button id="menu" aria-controls="outline" aria-expanded="false">☰ Course</button>
+    <a class="brand" href="index.html">CO₂ corrosion</a>
+    <small>Upstream production and CCS</small>
+    <nav id="outline" aria-label="Course outline"></nav>
+  </aside>
+  <main>
+    <header>
+      <span>Day 1 · Module 1.1 · Topic 6 of 8</span>
+      <nav class="pager" aria-label="Topic navigation"></nav>
+    </header>
+    <article id="pourbaix">
+    <h1>Reading an iron Pourbaix diagram</h1>
+    <p>A Pourbaix diagram maps the thermodynamically stable species against pH and electrode potential. It fixes temperature, the allowed species and their reference concentrations or activities. Changing those assumptions can move boundaries or introduce new regions.</p>
+    <figure>
+      <a href="images/iron-pourbaix.svg"><img src="images/iron-pourbaix.svg" width="605" height="540" alt="Iron–water potential versus pH diagram. Metallic iron occupies the low potential region. Dissolved ferrous ions occupy an acidic region above it, and solid oxides are favoured over much of the higher pH range."></a>
+      <figcaption>Iron in water at 25 °C and a specified dissolved iron concentration of 10⁻⁶ mol/L. <a href="https://commons.wikimedia.org/wiki/File:Pourbaix_Diagram_of_Iron.svg">Andel Früh, Pourbaix Diagram of Iron</a>, unchanged, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Immunity.</strong> Metallic Fe is the stable form in the model.</li>
+      <li><strong>Dissolution.</strong> Species such as Fe²⁺ or Fe³⁺ are favoured in solution.</li>
+      <li><strong>Possible passivation.</strong> A solid oxide or hydroxide is stable. Its ability to form a continuous, adherent barrier still needs evidence.</li>
+    </ul>
+    <p>A horizontal boundary involves electron transfer without a pH term, as in Fe²⁺/Fe. A vertical boundary represents a pH-dependent equilibrium without electron transfer. A sloping line couples electron transfer with H⁺ or OH⁻. Its slope follows from the reaction stoichiometry in the Nernst equation.</p>
+    <h2>Water stability and the operating point</h2>
+    <p>At 25 °C with unit gas fugacities, the water stability lines in volts versus SHE are</p>
+    <p>\[\begin{aligned} E_{\ce{H2}}&amp;=-0.05916\,\mathrm{pH}\\ E_{\ce{O2}}&amp;=1.229-0.05916\,\mathrm{pH}.\end{aligned}\]</p>
+    <p>Below the lower line hydrogen evolution is favoured. Above the upper line oxygen evolution is favoured. Kinetic barriers can delay observable gas formation.</p>
+    <p>At pH 4 the water boundaries are −0.237 and +0.992 V. The example steel potential of −0.450 V is below the hydrogen line but above the Fe²⁺/Fe equilibrium of approximately −0.617 V. This is consistent with iron dissolution and hydrogen evolution on the same surface.</p>
+    <p>A simple Fe–H₂O map leaves out FeCO₃ precipitation, sulfides, chloride-induced local breakdown and the chemistry inside a pit. A CO₂-rich system requires appropriate carbonate equilibria and service conditions. Even a more complete equilibrium diagram cannot predict mm/year.</p>
+    </article>
+  </main>
+</body>
+</html>
