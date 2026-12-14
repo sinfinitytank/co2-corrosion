@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CO₂ corrosion in upstream production and CCS</title>
+  <meta name="description" content="Illustrated notes on CO₂ corrosion, from iron dissolution in oxygen-free brine to a worked estimate of production tubing wall loss.">
+  <style>
+    body { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; font: 1.125rem/1.55 Georgia, serif; color: #20262b; }
+    h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; }
+    h1 { margin: .3em 0; }
+    h3 { margin-top: 2em; }
+    a { color: #005d87; text-underline-offset: .14em; }
+    figure { margin: 1.5em 0; }
+    img { display: block; max-width: 100%; height: auto; margin: auto; }
+    figcaption, small, table { font-size: 1rem; }
+    figcaption { margin-top: .6em; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { border-bottom: 1px solid #ccd2d6; text-align: left; padding: .4em .25em; }
+    hr { border: 0; border-top: 1px solid #ccd2d6; margin: 1.6em 0; }
+  </style>
+</head>
+<body>
+<header id="top">
+  <h1>CO₂ corrosion</h1>
+  <p>Materials selection for upstream production and carbon capture and storage (CCS)</p>
+  <nav aria-label="Modules"><a href="#module-1-1">1.1 · Electrochemistry from first principles</a></nav>
+</header>
+<hr>
+<main>
+<article id="module-1-1">
+  <small>Day 1 · Module 1.1</small>
+  <h2>Electrochemistry from first principles</h2>
+  <p>A steel pipe can lose metal in oxygen-free water. Follow the two electrons left behind by one iron atom, then use the same charge balance to estimate how much wall a production tube could lose in 20 years.</p>
+  <nav aria-label="Module 1.1 sections">
+    <ol>
+      <li><a href="#cell">The corrosion cell in oxygen-free brine</a></li>
+      <li><a href="#potential">Free energy, electrode potentials and pH</a></li>
+      <li><a href="#kinetics">Mixed potential and polarization curves</a></li>
+      <li><a href="#measurement">From Tafel slopes to inhibitor performance</a></li>
+      <li><a href="#pitting">Passive films and chloride pitting</a></li>
+      <li><a href="#pourbaix">Reading an iron Pourbaix diagram</a></li>
+      <li><a href="#faraday">Faraday’s law and wall loss</a></li>
+      <li><a href="#tubing">Worked example · 20 years of production tubing service</a></li>
+    </ol>
+  </nav>
+
+  <section id="cell">
+    <h3>1. The corrosion cell in oxygen-free brine</h3>
+    <p>Consider an API 5L X65 pipeline carrying produced water at 60 °C and 100 bar absolute. The CO₂ partial pressure is 5 bar and the chloride concentration is 30,000 mg/L. The pipe is water-wet, with no H₂S, dissolved oxygen or inhibitor. Inspection finds internal thinning.</p>
+    <figure>
+      <img src="images/cell.svg" width="680" height="320" alt="Iron leaves the anode as Fe²⁺. Two electrons travel through steel to a cathode where hydrogen ions form hydrogen gas.">
+      <figcaption>Both reactions can take place on one steel surface. Electrons move through the steel and ions carry current through the water.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th scope="col">Location</th><th scope="col">Reaction</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Anode · oxidation</th><td>Fe → Fe²⁺ + 2e⁻</td></tr>
+        <tr><th scope="row">Cathode · reduction</th><td>2H⁺ + 2e⁻ → H₂</td></tr>
+        <tr><th scope="row">Overall</th><td>Fe + 2H⁺ → Fe²⁺ + H₂</td></tr>
+      </tbody>
+    </table>
+    <p>Each iron atom that dissolves leaves two electrons in the steel. Sustained dissolution needs a reaction that consumes them. Hydrogen ions can do that even after oxygen has been removed. The anode, cathode, metallic path and electrolyte together form a corrosion cell.</p>
+    <h4>Where the hydrogen ions come from</h4>
+    <p>Some dissolved CO₂ hydrates to carbonic acid. As hydrogen ions are consumed near the surface, acid dissociation can replenish them.</p>
+    <p>CO₂(aq) + H₂O ⇌ H₂CO₃<br>
+    H₂CO₃ ⇌ H⁺ + HCO₃⁻<br>
+    HCO₃⁻ ⇌ H⁺ + CO₃²⁻</p>
+    <p>The simplified cathodic reaction above captures the charge balance. The supply of reactants also depends on buffering, transport and local pH. <a href="https://www.sciencedirect.com/science/article/pii/S0010938X19309680">Kahyarian and Nešić’s study of mild steel</a> explores this distinction at elevated CO₂ pressures.</p>
+    <p>Hydrogen can first adsorb on the surface as atomic hydrogen, H<sub>ads</sub>. Two adsorbed atoms can combine to form H₂. Some hydrogen can instead enter the metal. H₂S can promote hydrogen entry, which helps explain the importance of susceptible microstructures and tensile stress in sulfide stress cracking. A wall-loss measurement alone cannot establish resistance to cracking.</p>
+
+    <h4>Small anodes and large cathodes</h4>
+    <p>Ferrite can dissolve preferentially in a ferrite–pearlite steel. The remaining cementite (Fe₃C) network provides sites for cathodic reactions. This local coupling is called <em>microgalvanic corrosion</em>. Siderite (FeCO₃), by contrast, precipitates from solution when conditions permit. Its coverage and adherence influence how well it protects the surface.</p>
+    <figure>
+      <a href="images/x65-sem.jpg"><img src="images/x65-sem.jpg" width="1750" height="1298" alt="Scanning electron micrographs of exposed porous cementite on the left and closely packed iron carbonate crystals on the right. The bottom panels show cross sections."></a>
+      <figcaption>Two X65 coupons exposed under different conditions. Panels a and c show cementite after 24 hours at pH 3.8 and 50 °C. Panels b and d show siderite after 20 hours at pH 6.8 and 80 °C. <a href="https://eprints.whiterose.ac.uk/id/eprint/192759/17/1-s2.0-S0010938X22006801-main.pdf#page=6">Owen et al. (2022), Fig. 4</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+    </figure>
+    <p>Local penetration depends on anodic current density, <strong>i<sub>a</sub> = I / A<sub>a</sub></strong>. Spread 100 mA over 100 cm² and the density is 1 mA/cm². Concentrate that same current on 1 cm² and it rises to 100 mA/cm². The example holds total current fixed to isolate the area effect. In a real couple, polarization and electrolyte resistance also change the current.</p>
+    <p>A small exposed patch of carbon steel electrically connected to a large passive stainless surface can therefore suffer intense local attack. A coating defect on the anodic member can create exactly this geometry.</p>
+  </section>
+
+  <section id="potential">
+    <h3>2. Free energy, electrode potentials and pH</h3>
+    <p>Thermodynamics predicts the direction in which a reaction can proceed. Kinetics determines the rate. Aluminium illustrates the distinction. Oxidation is energetically favourable, yet an intact oxide film can slow further attack dramatically.</p>
+    <p>When both half-cell potentials are written as reduction potentials,</p>
+    <p><strong>E<sub>cell</sub> = E<sub>cathode</sub> − E<sub>anode</sub></strong><br>
+    <strong>ΔG = −nFE<sub>cell</sub></strong></p>
+    <p>Here n is the number of electrons transferred in the balanced reaction and F is approximately 96,485 C/mol of electrons. A positive cell potential gives a negative Gibbs free energy change for the forward reaction. At equilibrium, ΔG is zero.</p>
+    <h4>Standard potentials and field measurements</h4>
+    <p>The standard hydrogen electrode (SHE) defines the zero of the potential scale. These approximate standard reduction potentials at 25 °C use unit activities and standard gas fugacity.</p>
+    <table>
+      <thead><tr><th scope="col">Reduction half-reaction</th><th scope="col">E° vs SHE</th></tr></thead>
+      <tbody>
+        <tr><td>Zn²⁺ + 2e⁻ → Zn</td><td>−0.76 V</td></tr>
+        <tr><td>Fe²⁺ + 2e⁻ → Fe</td><td>−0.44 V</td></tr>
+        <tr><td>2H⁺ + 2e⁻ → H₂</td><td>0.00 V</td></tr>
+        <tr><td>Cu²⁺ + 2e⁻ → Cu</td><td>+0.34 V</td></tr>
+      </tbody>
+    </table>
+    <p>For iron dissolving while hydrogen evolves, E°<sub>cell</sub> = 0 − (−0.44) = 0.44 V. Thus ΔG° ≈ −2 × 96,485 × 0.44 = <strong>−84.9 kJ/mol of iron</strong>. These standard conditions differ from the produced-water example.</p>
+    <p>A galvanic series ranks measured corrosion potentials of actual materials in a specified electrolyte. In seawater, a suitably active zinc alloy can supply electrons to steel and dissolve sacrificially. Alloy composition, surface films and oxygen availability all affect the ranking.</p>
+    <p>Laboratories often use Ag/AgCl or a saturated calomel electrode. Field surveys may use Cu/CuSO₄. A potential needs its reference, temperature and, where relevant, filling solution. Convert values to a common scale before comparing them.</p>
+
+    <h4>The Nernst equation</h4>
+    <p><strong>E = E° − (RT/nF) ln Q</strong></p>
+    <p>R is 8.314 J/(mol·K), T is absolute temperature and Q is the reaction quotient using activities. At 25 °C, (RT/nF) ln Q becomes (0.05916/n) log₁₀ Q in volts. In concentrated brine, ion activity can differ substantially from the numerical concentration in mol/L.</p>
+    <p>For hydrogen at unit relative fugacity and for pure iron, respectively, the two potentials in volts versus SHE become</p>
+    <p><strong>E<sub>H</sub> = −0.05916 × pH</strong><br>
+    <strong>E<sub>Fe</sub> ≈ −0.440 + 0.02958 log₁₀ a(Fe²⁺)</strong></p>
+    <figure>
+      <img src="images/equilibrium.png" width="1400" height="796" alt="Hydrogen potential decreases with pH while the iron equilibrium potential stays at about −617 mV for fixed ferrous activity. At pH 4 the operating potential falls between them.">
+      <figcaption>Separate half-reaction equilibria at 25 °C. The graph holds Fe²⁺ activity fixed and ignores precipitation. The black point is a hypothetical measured potential.</figcaption>
+    </figure>
+    <p>Raising pH from 4 to 6 shifts the hydrogen equilibrium from −237 to −355 mV. Raising Fe²⁺ activity from 10⁻⁶ to 10⁻² shifts the iron equilibrium from −617 to −499 mV. Either change alone narrows the driving potential by about 118 mV. Neither change gives a corrosion rate by itself.</p>
+    <p><a href="https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium">OpenStax covers the derivation and equilibrium calculations.</a></p>
+  </section>
+  <p><a href="#module-1-1">Back to module contents</a></p>
+
+  <section id="kinetics">
+    <h3>3. Mixed potential and polarization curves</h3>
+    <p>A voltmeter can show a steady open-circuit potential while the specimen steadily loses mass. At the corrosion potential, E<sub>corr</sub>, electrons leave anodic sites as fast as cathodic sites consume them. The external current is zero. The internal reactions continue.</p>
+    <p>For two reactions on the same nominal area, with anodic current positive and cathodic current negative,</p>
+    <p><strong>i<sub>a</sub> + i<sub>c</sub> = 0</strong> and <strong>i<sub>corr</sub> = i<sub>a</sub> = |i<sub>c</sub>|</strong> at E<sub>corr</sub>.</p>
+    <p>With separate electrodes of unequal size, balance total currents before dividing by the relevant areas. With several cathodic reactions, add their currents.</p>
+    <figure>
+      <img src="images/evans.png" width="1400" height="796" alt="An Evans diagram with rising anodic and falling cathodic lines intersecting at 100 microamps per square centimetre and minus 450 millivolts.">
+      <figcaption>Idealized Evans diagram. Read the potential vertically and the magnitude of the partial current density horizontally. Each step of one decade on the horizontal axis multiplies the current density by ten.</figcaption>
+    </figure>
+    <p>Two specimens can have the same E<sub>corr</sub> but very different i<sub>corr</sub>. Both branches can move toward smaller currents while their intersection stays at nearly the same potential.</p>
+
+    <h4>Polarization and overpotential</h4>
+    <p>Polarization describes the change in electrode potential associated with current. For a particular reaction its overpotential is <strong>η = E − E<sub>eq</sub></strong>. Each reaction has its own equilibrium potential, even on the same surface.</p>
+    <p>At pH 4 in the 25 °C example, a steel surface at −450 mV versus SHE has an iron overpotential of −450 − (−617) = <strong>+167 mV</strong> and a hydrogen overpotential of −450 − (−237) = <strong>−213 mV</strong>. The signs favour iron oxidation and hydrogen reduction simultaneously.</p>
+
+    <h4>Charge transfer and mass transport</h4>
+    <p><strong>Activation polarization</strong> arises because an interfacial reaction must overcome an energy barrier. The surface material, adsorbed species and temperature affect how quickly charge crosses the interface.</p>
+    <p><strong>Concentration polarization</strong> develops when consumption or production changes the composition at the surface. For a single reactant supplied across a stagnant diffusion layer, the limiting current density magnitude is approximately</p>
+    <p><strong>i<sub>L</sub> = nFDC<sub>bulk</sub> / δ</strong></p>
+    <p>D is diffusivity, C<sub>bulk</sub> is bulk concentration and δ is the effective diffusion layer thickness. Faster flow can reduce δ and increase the limiting current. Oxygen reduction in aerated water is a familiar example. In CO₂ brine, buffering, changing wetting and damage to a surface film can also produce flow dependence.</p>
+    <p>In a polarization plot with current on the horizontal axis, a transport limit appears as a nearly vertical branch. The potential continues to change while the current barely increases. A Tafel fit through this region would be misleading.</p>
+  </section>
+
+  <section id="measurement">
+    <h3>4. From Tafel slopes to inhibitor performance</h3>
+    <h4>Exchange current and corrosion current</h4>
+    <p>At the equilibrium potential of one reversible reaction, its forward and reverse current densities have equal magnitudes. That magnitude is the <strong>exchange current density, i₀</strong>. A larger i₀ means faster exchange at equilibrium for that reaction on that surface. At the mixed potential, <strong>i<sub>corr</sub></strong> describes the coupled corrosion process.</p>
+    <p>For a simple charge-transfer step, the Butler–Volmer relation gives the net current density of one electrode reaction as</p>
+    <p>i = i₀ [exp(α<sub>a</sub>nFη/RT) − exp(−α<sub>c</sub>nFη/RT)]</p>
+    <p>The α terms are transfer coefficients. At η = 0 the terms cancel. Sufficiently far from equilibrium, one exponential can dominate. Under activation control this leads to the Tafel approximations, with both slope magnitudes taken as positive.</p>
+    <p>Anodic branch &nbsp; η ≈ β<sub>a</sub> log₁₀(i<sub>a</sub>/i₀)<br>
+    Cathodic branch &nbsp; η ≈ −β<sub>c</sub> log₁₀(|i<sub>c</sub>|/i₀)</p>
+    <p>A slope of 60 mV per decade means that 120 mV of anodic overpotential corresponds to two decades, or 100 times i₀. With a slope of 120 mV per decade, the same overpotential corresponds to ten times i₀.</p>
+
+    <h4>Reading a measured curve</h4>
+    <figure>
+      <a href="images/x65-polarization.jpg"><img src="images/x65-polarization.jpg" width="900" height="727" alt="Potential against log current density for bare X65, iron, and X65 with cementite or iron carbonate layers. The branches follow different paths."></a>
+      <figcaption>Measured curves after 15 minutes in CO₂-saturated 1 wt% NaCl at pH 5 and 50 °C. The legend gives the earlier preparation conditions for the two layered surfaces. <a href="https://eprints.whiterose.ac.uk/id/eprint/192759/17/1-s2.0-S0010938X22006801-main.pdf#page=7">Owen et al. (2022), Fig. 6</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+    </figure>
+    <p>The instrument measures the net current. Near E<sub>corr</sub> the opposing partial currents almost cancel, so the measured magnitude approaches zero. The leftmost point of a trace therefore cannot be read as i<sub>corr</sub>. Tafel extrapolation extends the suitable straight parts of the branches toward their intersection.</p>
+    <p>Before fitting, check the units, exposed area, reference electrode, open-circuit stability, scan rate and uncompensated solution resistance. Exclude regions dominated by transport limits, changing films, passivation or localized attack. A curve without credible Tafel regions may need a different interpretation.</p>
+
+    <h4>Linear polarization resistance</h4>
+    <p>Near E<sub>corr</sub>, the local slope dE/di of potential against net current density gives the area-normalized polarization resistance R<sub>p</sub> in Ω·cm². Under the Stern–Geary assumptions,</p>
+    <p><strong>B = β<sub>a</sub>β<sub>c</sub> / [2.303(β<sub>a</sub> + β<sub>c</sub>)]</strong><br>
+    <strong>i<sub>corr</sub> = B / R<sub>p</sub></strong></p>
+    <p>Use slopes in V per decade to obtain B in volts and current density in A/cm². <a href="https://eprints.whiterose.ac.uk/id/eprint/119260/3/Pitting%20and%20uniform%20corrosion%20of%20X65%20carbon%20steel%20in%20sour%20corrosion%20environments-%20The%20Influence%20of%20CO2%20H2S%20and%20Temperature%20%28002%29.pdf#page=9">Pessu, Barker and Neville (2017), Table 3</a>, reported the following results for X65 in 3.5 wt% NaCl under 100% CO₂. Their <a href="https://eprints.whiterose.ac.uk/id/eprint/119260/11/Figures%201-13.pdf#page=2">polarization curves</a> also show the effects of adding H₂S.</p>
+    <table>
+      <thead><tr><th scope="col">Parameter</th><th scope="col">30 °C</th><th scope="col">80 °C</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">β<sub>a</sub> (mV/dec)</th><td>32</td><td>58</td></tr>
+        <tr><th scope="row">β<sub>c</sub> (mV/dec)</th><td>200</td><td>135</td></tr>
+        <tr><th scope="row">B (mV)</th><td>12</td><td>18</td></tr>
+      </tbody>
+    </table>
+    <p>At 30 °C, B = 32 × 200 / [2.303 × (32 + 200)] ≈ 12 mV. At R<sub>p</sub> = 100 Ω·cm², this gives 120 µA/cm². Substituting an assumed 26 mV instead gives 260 µA/cm², an increase of about 117% solely from the choice of B.</p>
+
+    <h4>Identifying an inhibitor’s effect</h4>
+    <p>Compare the treated and untreated branches at common potentials under matched conditions. A decrease in current at a given potential points to suppression of that reaction.</p>
+    <table>
+      <thead><tr><th scope="col">Inhibitor type</th><th scope="col">Main change</th><th scope="col">Typical E<sub>corr</sub> shift</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Anodic</th><td>Slower metal dissolution</td><td>More positive</td></tr>
+        <tr><th scope="row">Cathodic</th><td>Slower reduction</td><td>More negative</td></tr>
+        <tr><th scope="row">Mixed</th><td>Both branches suppressed</td><td>May be small</td></tr>
+      </tbody>
+    </table>
+    <p>An adsorbed organic film can block both anodic and cathodic sites. The often cited 85 mV shift is a rule of thumb. Branch shapes, measured rates and surface evidence carry more information than a shift alone.</p>
+    <p><strong>Inhibition efficiency = 100 × (1 − i<sub>treated</sub> / i<sub>blank</sub>) %</strong></p>
+    <p>In a <a href="https://pubs.acs.org/doi/10.1021/acsomega.6c04652">study of an amide inhibitor on X65 in CO₂-saturated 1 wt% NaCl</a>, 300 ppm lowered the polarization-derived current density from 91.78 to 30.21 µA/cm². The reported efficiency was 67.09% even though E<sub>corr</sub> moved only from −619.7 to −621.6 mV. The highest impedance-based efficiency after 24 hours occurred at 500 ppm. Method and exposure time matter when comparing doses.</p>
+    <p>Average current can fall while a few uncovered sites keep dissolving. Inhibitor assessment also needs surface examination, pit depths, film persistence, compatibility and performance during interruptions.</p>
+  </section>
+  <p><a href="#module-1-1">Back to module contents</a></p>
+
+  <section id="pitting">
+    <h3>5. Passive films and chloride pitting</h3>
+    <p>Stainless steel can develop a continuous oxide film only a few nanometres thick. A typical 316L film has a chromium-rich inner barrier and a more hydroxylated outer layer. <a href="https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2019.00232/full">Surface analysis of 316L</a> shows how exposure changes chromium and molybdenum enrichment.</p>
+    <p>Fresh metal exposed by a scratch can oxidize and rebuild this barrier when the local potential and chemistry allow it. Acidic, chloride-rich liquid inside a pit or crevice can hinder repair. The precipitated iron carbonate layer on carbon steel forms by a different mechanism.</p>
+    <h4>From active dissolution to breakdown</h4>
+    <ol>
+      <li>In the active region, anodic current rises with increasing potential.</li>
+      <li>The peak at the active-to-passive transition defines the critical passivation current density, i<sub>crit</sub>. Once a barrier spreads over the surface, current falls.</li>
+      <li>Across the passive range, a small passive current, i<sub>pass</sub>, persists. A specimen already passive at open circuit may show no active peak on the forward scan.</li>
+      <li>A sharp current rise can indicate stable pits, transpassive dissolution or oxygen evolution. Microscopy helps distinguish these mechanisms.</li>
+    </ol>
+
+    <h4>How a pit sustains itself</h4>
+    <figure>
+      <img src="images/pit.svg" width="680" height="320" alt="A cavity below a break in the passive film contains dissolved metal ions, chloride and hydrogen ions. The surrounding passive surface supports cathodic current.">
+      <figcaption>A growing pit can sustain a much more acidic solution than the liquid outside it. The film thickness is exaggerated for clarity.</figcaption>
+    </figure>
+    <p>A local weakness, such as a dissolving inclusion, can expose a tiny anodic area. Dissolution releases metal ions into the cavity. Chloride migrates inward to maintain charge balance. Hydrolysis releases hydrogen ions, as illustrated for a divalent metal ion M²⁺.</p>
+    <p><strong>M²⁺ + H₂O ⇌ MOH⁺ + H⁺</strong></p>
+    <p>Restricted mixing retains the acidic, chloride-rich solution. That environment accelerates dissolution, which supplies more metal ions. The larger surrounding surface can sustain the cathodic reaction. This feedback connects pit growth to the small-anode effect.</p>
+    <p><strong>Metastable pits</strong> produce transient current spikes and then repassivate. <strong>Stable pits</strong> sustain aggressive chemistry despite dilution. In a simple one-dimensional model, the product of local current density and diffusion length, i × x, describes the competition between dissolution and transport. Its critical value depends on the alloy and environment.</p>
+
+    <h4>Cyclic potentiodynamic polarization</h4>
+    <p>The forward scan raises potential until breakdown. The reverse scan lowers it after pits have formed. When the reverse current remains higher at the same potential, the loop records continuing attack at sites opened earlier in the test.</p>
+    <figure>
+      <a href="images/304l-polarization.png"><img src="images/304l-polarization.png" width="2343" height="1719" alt="Cyclic polarization of 304L in sodium chloride. The reverse trace carries more current than the forward scan and closes the loop below the pitting potential."></a>
+      <figcaption>304L stainless steel in 3.5% NaCl. Here potential runs horizontally and current in amperes runs vertically. E<sub>PP</sub> marks the protection potential. <a href="https://www.mdpi.com/1996-1944/18/1/167">Cieślik et al. (2025), Fig. 3 and Table 2</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th scope="col">Mean potential</th><th scope="col">vs Ag/AgCl</th><th scope="col">Interpretation</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">E<sub>corr</sub></th><td>−260 mV</td><td>Free corrosion</td></tr>
+        <tr><th scope="row">E<sub>pit</sub></th><td>+180 mV</td><td>Forward breakdown criterion</td></tr>
+        <tr><th scope="row">E<sub>PP</sub></th><td>−70 mV</td><td>Reverse protection criterion</td></tr>
+      </tbody>
+    </table>
+    <p>The difference between breakdown and free corrosion is 440 mV. The protection potential is only 190 mV above free corrosion. The 250 mV between protection and breakdown is significant because existing pits may keep growing there even when fresh initiation is less likely.</p>
+    <p>Repassivation potential (E<sub>rp</sub>) depends on how the reverse scan or hold defines arrest. A reported protection potential is one operational measure. Scan rate, reversal current, surface condition, temperature and chloride level matter. The values above cannot establish a service limit for production tubing or a CCS stream with a different water chemistry.</p>
+  </section>
+
+  <section id="pourbaix">
+    <h3>6. Reading an iron Pourbaix diagram</h3>
+    <p>A Pourbaix diagram maps the thermodynamically stable species against pH and electrode potential. It fixes temperature, the allowed species and their reference concentrations or activities. Changing those assumptions can move boundaries or introduce new regions.</p>
+    <figure>
+      <a href="images/iron-pourbaix.svg"><img src="images/iron-pourbaix.svg" width="605" height="540" alt="Iron–water potential versus pH diagram. Metallic iron occupies the low potential region. Dissolved ferrous ions occupy an acidic region above it, and solid oxides are favoured over much of the higher pH range."></a>
+      <figcaption>Iron in water at 25 °C and a specified dissolved iron concentration of 10⁻⁶ mol/L. <a href="https://commons.wikimedia.org/wiki/File:Pourbaix_Diagram_of_Iron.svg">Andel Früh, Pourbaix Diagram of Iron</a>, unchanged, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Immunity.</strong> Metallic Fe is the stable form in the model.</li>
+      <li><strong>Dissolution.</strong> Species such as Fe²⁺ or Fe³⁺ are favoured in solution.</li>
+      <li><strong>Possible passivation.</strong> A solid oxide or hydroxide is stable. Its ability to form a continuous, adherent barrier still needs evidence.</li>
+    </ul>
+    <p>A horizontal boundary involves electron transfer without a pH term, as in Fe²⁺/Fe. A vertical boundary represents a pH-dependent equilibrium without electron transfer. A sloping line couples electron transfer with H⁺ or OH⁻. Its slope follows from the reaction stoichiometry in the Nernst equation.</p>
+    <h4>Water stability and the operating point</h4>
+    <p>At 25 °C with unit gas fugacities, the water stability lines in volts versus SHE are E<sub>H₂</sub> = −0.05916 pH and E<sub>O₂</sub> = 1.229 − 0.05916 pH. Below the lower line hydrogen evolution is favoured. Above the upper line oxygen evolution is favoured. Kinetic barriers can delay observable gas formation.</p>
+    <p>At pH 4 the water boundaries are −0.237 and +0.992 V. The example steel potential of −0.450 V is below the hydrogen line but above the Fe²⁺/Fe equilibrium of approximately −0.617 V. This is consistent with iron dissolution and hydrogen evolution on the same surface.</p>
+    <p>A simple Fe–H₂O map leaves out FeCO₃ precipitation, sulfides, chloride-induced local breakdown and the chemistry inside a pit. A CO₂-rich system requires appropriate carbonate equilibria and service conditions. Even a more complete equilibrium diagram cannot predict mm/year.</p>
+  </section>
+  <p><a href="#module-1-1">Back to module contents</a></p>
+
+  <section id="faraday">
+    <h3>7. Faraday’s law and wall loss</h3>
+    <p>Every mole of iron that dissolves as Fe²⁺ transfers two moles of electrons. If all the anodic charge goes into that reaction, the mass lost is proportional to the charge passed.</p>
+    <p><strong>Q = It</strong> for constant current<br>
+    <strong>m = QM / (nF)</strong><br>
+    <strong>Mean thickness loss = m / (ρA)</strong></p>
+    <p>Here Q is electric charge in coulombs, I is dissolution current in amperes, t is time in seconds, M is molar mass, ρ is density and A is exposed area. If current varies, integrate it over time.</p>
+    <h4>A 24-hour coupon exposure</h4>
+    <p>Take a 10 cm² coupon with a steady corrosion current density of 100 µA/cm². Approximate the steel as iron dissolving to Fe²⁺, with M = 55.845 g/mol and ρ = 7.87 g/cm³.</p>
+    <ol>
+      <li>Current = 100 µA/cm² × 10 cm² = 0.001 A.</li>
+      <li>Charge = 0.001 A × 86,400 s = 86.4 C.</li>
+      <li>Mass loss = 86.4 × 55.845 / (2 × 96,485) ≈ <strong>25.0 mg</strong>.</li>
+      <li>Mean loss = 0.0250 / (7.87 × 10) cm ≈ 0.00318 mm.</li>
+      <li>At a constant rate for 365 days, this corresponds to <strong>1.16 mm/year</strong>.</li>
+    </ol>
+    <h4>Equivalent weight and unit conversions</h4>
+    <p>Equivalent weight (EW) is the mass dissolved per mole of electrons transferred. For a pure metal EW = M/n. Iron dissolving to Fe²⁺ gives 27.92 g per equivalent. Dissolution to Fe³⁺ gives 18.62. For an alloy with participating mass fractions f<sub>j</sub>, molar masses M<sub>j</sub> and valencies n<sub>j</sub>,</p>
+    <p><strong>EW = 1 / Σ(f<sub>j</sub> n<sub>j</sub> / M<sub>j</sub>)</strong></p>
+    <p>With i<sub>corr</sub> in µA/cm² and ρ in g/cm³, the uniform corrosion rate in mm/year is approximately <strong>0.00327 × i<sub>corr</sub> × EW / ρ</strong>. The <a href="https://store.astm.org/g0102-23.html">ASTM G102 practice</a> covers conversions from electrochemical measurements. Selective dissolution and uncertain valencies complicate the calculation for alloys.</p>
+    <p>For the Fe²⁺ approximation, each 1 µA/cm² corresponds to about <strong>0.0116 mm/year</strong>. This conversion gives a mean penetration rate over the area used in the calculation.</p>
+    <h4>Comparing a coupon with an electrochemical estimate</h4>
+    <p>A cleaned coupon measures accumulated mass loss over the exposure. For corrected mass loss W in mg, exposed area A in cm², exposure t in hours and density ρ in g/cm³, the average rate in mm/year is <strong>87.6 W / (ρAt)</strong>. A short polarization measurement samples conditions near the time of the test. Surface films and changing water chemistry can make the two averages differ.</p>
+    <p>If the same volume loss occurs over only 1% of the surface, its mean depth over that patch is 100 times the whole-surface average. Maximum pit depth requires a separate measurement.</p>
+  </section>
+
+  <section id="tubing">
+    <h3>8. Worked example · 20 years of production tubing service</h3>
+    <p>A hypothetical oil well has 10 mm nominal carbon steel tubing and a 3 mm corrosion allowance for 20 years. The well operates at 60 °C with 5 bar CO₂ partial pressure, 40,000 mg/L chloride, 80% water cut, negligible oxygen and no H₂S.</p>
+    <p>The laboratory data below are illustrative. Both potentials use the same reference. The calculation assumes uniform attack and constant rates within each operating state.</p>
+    <table>
+      <thead><tr><th scope="col">Measurement</th><th scope="col">Untreated</th><th scope="col">Inhibited</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">E<sub>corr</sub></th><td>−650 mV</td><td>−640 mV</td></tr>
+        <tr><th scope="row">β<sub>a</sub></th><td>60 mV/dec</td><td>60 mV/dec</td></tr>
+        <tr><th scope="row">β<sub>c</sub></th><td>120 mV/dec</td><td>120 mV/dec</td></tr>
+        <tr><th scope="row">R<sub>p</sub></th><td>200 Ω·cm²</td><td>4,000 Ω·cm²</td></tr>
+      </tbody>
+    </table>
+    <h4>From resistance to metal loss</h4>
+    <p>The slopes give B = 60 × 120 / [2.303 × (60 + 120)] ≈ 17.37 mV. Dividing 0.01737 V by each resistance gives about 86.85 and 4.34 µA/cm². The corrosion potential shifts by only 10 mV while resistance increases twentyfold.</p>
+    <p>Using the iron conversion gives approximately <strong>1.008 mm/year untreated</strong> and <strong>0.0504 mm/year inhibited</strong>. The inhibitor reduces the rate by 95% while effective. Continuous protection would consume about 1.01 mm of the allowance in 20 years. The untreated linear projection of 20.16 mm exceeds the original wall, so penetration would occur earlier if that rate persisted.</p>
+    <h4>Efficiency and availability</h4>
+    <p>Efficiency describes the reduction while the treatment works. Availability is the fraction of service time with effective protection. If the film provides no residual protection during outages, the time-weighted rate is</p>
+    <p><strong>Average rate = A × inhibited rate + (1 − A) × untreated rate</strong></p>
+    <p>At 90% availability, the tubing spends the equivalent of 18 years protected and two years unprotected. The protected periods contribute 18 × 0.0504 = 0.9072 mm. The outages contribute 2 × 1.008 = 2.016 mm. <strong>Those two years account for more than two-thirds of the projected loss.</strong></p>
+    <figure>
+      <img src="images/availability.png" width="1400" height="796" alt="The 20-year projection decreases from 4.84 mm at 80 percent availability to 1.01 mm at continuous protection. At 90 percent the projected loss is just below 3 mm.">
+      <figcaption>Uniform loss over 20 years using the two rounded rates above. The dashed line marks the 3 mm corrosion allowance.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th scope="col">Availability</th><th scope="col">Mean rate (mm/year)</th><th scope="col">20-year loss (mm)</th></tr></thead>
+      <tbody>
+        <tr><td>100%</td><td>0.0504</td><td>1.01</td></tr>
+        <tr><td>99%</td><td>0.0600</td><td>1.20</td></tr>
+        <tr><td>95%</td><td>0.0983</td><td>1.97</td></tr>
+        <tr><td><strong>90%</strong></td><td><strong>0.1462</strong></td><td><strong>2.92</strong></td></tr>
+        <tr><td>85%</td><td>0.1940</td><td>3.88</td></tr>
+        <tr><td>80%</td><td>0.2419</td><td>4.84</td></tr>
+      </tbody>
+    </table>
+    <p>At 90% availability, the projected 2.92 mm leaves only about 0.08 mm of the allowance. At 85% the projection exceeds it. This preliminary calculation cannot qualify the tubing for service. A materials decision also needs actual wetting and flow conditions, realistic outage and film-persistence data, long-duration testing, pit depths, cracking assessment, minimum structural wall, inspection capability and comparison with corrosion-resistant alloys.</p>
+  </section>
+
+  <footer>
+    <hr>
+    <h3 id="resources">Further reading and visual tools</h3>
+    <ul>
+      <li><a href="https://www.doitpoms.ac.uk/tlplib/aqueous_corrosion/HTML5/ratefinder.html">Cambridge DoITPoMS corrosion rate simulator</a> shows how the mixed potential changes with the reaction curves.</li>
+      <li><a href="https://www.doitpoms.ac.uk/tlplib/aqueous_corrosion/tafel_plot.php">Cambridge DoITPoMS Tafel plots</a> connects the measured current to the partial reactions.</li>
+      <li><a href="https://www.gamry.com/application-notes/corrosion-coatings/basics-of-electrochemical-corrosion-measurements/">Gamry’s guide to corrosion measurements</a> covers laboratory technique and common errors.</li>
+      <li><a href="https://www.doitpoms.ac.uk/tlplib/pourbaix/HTML5/PDconstruction.html">Cambridge DoITPoMS Pourbaix construction</a> builds a potential–pH map from individual equilibria.</li>
+    </ul>
+    <p><a href="#module-1-1">Back to module contents</a> · <a href="#top">All modules</a></p>
+  </footer>
+</article>
+</main>
+</body>
+</html>

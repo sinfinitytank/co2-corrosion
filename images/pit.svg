@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="Arial, sans-serif" font-size="21" fill="#162936">
+  <title>Local chemistry of a growing pit in stainless steel</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z"/></marker>
+    <linearGradient id="liquid" x2="0" y2="1"><stop stop-color="#ebf5f8" offset="0"/><stop stop-color="#ffcfaa" offset="1"/></linearGradient>
+  </defs>
+  <path fill="#ebf5f8" d="M0 0H680V320H0Z"/>
+  <path fill="url(#liquid)" d="M0 65H680V320H0Z"/>
+  <path fill="#d5dbde" d="M0 110H272C300 140 196 166 228 230C264 304 425 295 453 219C478 159 375 132 401 110H680V320H0Z"/>
+  <path stroke="#a5401d" stroke-width="5" fill="none" d="M272 110C300 140 196 166 228 230C264 304 425 295 453 219C478 159 375 132 401 110"/>
+  <path stroke="#005d87" stroke-width="8" d="M0 110H272M401 110H680"/>
+  <text x="18" y="32" font-weight="bold">Bulk solution</text>
+  <text x="18" y="91" fill="#005679">Passive film</text>
+  <text x="18" y="294" font-weight="bold">Stainless steel</text>
+  <text x="488" y="238" fill="#843718">Dissolving wall</text>
+  <path d="M508 244 434 253" stroke="#843718" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="276" y="52">Cl⁻</text>
+    <text x="407" y="52">Cl⁻</text>
+    <text x="337" y="150" fill="#843718" font-weight="bold">Low pH</text>
+    <text x="338" y="192">H⁺    Cl⁻    H⁺</text>
+    <text x="338" y="230">Metal ions</text>
+    <text x="533" y="52">Cathodic reaction</text>
+  </g>
+  <g fill="none" stroke="black" stroke-width="2.5" marker-end="url(#tip)">
+    <path d="M277 63 316 114"/>
+    <path d="M406 63 359 114"/>
+    <path d="M533 65V96"/>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="Arial, sans-serif" fill="#162936" font-size="21">
+  <title>Corrosion cell on a steel wall in oxygen-free water</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z"/></marker>
+  </defs>
+  <path fill="#ebf5f8" d="M0 0H680V320H0Z"/>
+  <path fill="#d5dbde" d="M0 187H86Q151 250 216 187H680V320H0Z"/>
+  <path stroke="#485968" stroke-width="3" fill="none" d="M0 187H86Q151 250 216 187H680"/>
+  <path stroke="#a5401d" stroke-width="6" fill="none" d="M86 187Q151 250 216 187"/>
+  <path stroke="#005d87" stroke-width="6" d="M443 187H603"/>
+  <text x="22" y="34" font-weight="bold">Water containing dissolved CO₂</text>
+  <text x="22" y="294" font-weight="bold">Steel</text>
+  <g text-anchor="middle">
+    <text x="150" y="86" fill="#983c19">Fe²⁺</text>
+    <text x="151" y="195">Fe</text>
+    <text x="407" y="93" fill="#005d87">2H⁺</text>
+    <text x="595" y="54" fill="#005d87">H₂</text>
+    <text x="340" y="240">2e⁻</text>
+    <text x="166" y="294" fill="#843718" font-weight="bold">Anode</text>
+    <text x="522" y="294" fill="#005679" font-weight="bold">Cathode</text>
+  </g>
+  <g fill="none" stroke="black" stroke-width="2.7" marker-end="url(#tip)">
+    <path d="M150 168V102"/>
+    <path d="M426 100 491 169"/>
+    <path d="M531 170 573 99"/>
+    <path d="M155 228V256H520V202"/>
+  </g>
+  <g fill="white" stroke="#20799d" stroke-width="2">
+    <circle cx="587" cy="79" r="13"/><circle cx="613" cy="99" r="8"/><circle cx="629" cy="64" r="5"/>
+  </g>
+</svg>
